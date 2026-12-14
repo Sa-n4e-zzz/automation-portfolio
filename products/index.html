@@ -146,7 +146,7 @@ h1, h2, p { margin-block-start: 0; }
 .catalog h2, .about h2 { margin: 0; font-size: clamp(35px, 4.2vw, 63px); line-height: 1.03; font-weight: 850; letter-spacing: -.07em; }
 .catalog h2 sup { color: var(--blue); font-size: 13px; letter-spacing: .02em; margin-left: 3px; vertical-align: super; }
 .filters { align-items: center; flex-wrap: wrap; gap: 6px; }
-.filters button, .case-controls button, .step-controls button {
+.filters button {
   min-height: 38px;
   padding: 6px 12px;
   border: 1px solid var(--line);
@@ -157,8 +157,8 @@ h1, h2, p { margin-block-start: 0; }
   font-weight: 800;
   cursor: pointer;
 }
-.filters button:hover, .case-controls button:hover, .step-controls button:hover { color: var(--blue); border-color: #9fb0ec; }
-.filters button[aria-pressed="true"], .case-controls button[aria-pressed="true"], .step-controls button[aria-pressed="true"] { color: var(--blue-strong); background: #eaf0ff; border-color: #a5b7f4; }
+.filters button:hover { color: var(--blue); border-color: #9fb0ec; }
+.filters button[aria-pressed="true"] { color: var(--blue-strong); background: #eaf0ff; border-color: #a5b7f4; }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: stretch; }
 .project {
   --panel: #e5edfe;
@@ -209,9 +209,6 @@ h1, h2, p { margin-block-start: 0; }
 .card-tag { margin: 0 0 8px; font-size: 10px; font-weight: 850; letter-spacing: .065em; text-transform: uppercase; color: #4d6090; }
 .card-copy h3 { margin: 0 0 8px; font-size: clamp(19px,2.1vw,30px); line-height: 1.13; letter-spacing: -.054em; }
 .card-copy p:not(.card-tag) { margin: 0 0 11px; max-width: 49ch; color: var(--muted); line-height: 1.5; font-size: 14px; }
-.card-highlights { display:flex; flex-wrap:wrap; gap:5px 10px; list-style:none; padding:0; margin:0 0 12px; color:#3e5580; font-size:11px; line-height:1.55; font-weight:750; }
-.card-highlights li { display:flex; gap:5px; align-items:center; }
-.card-highlights li::before { content:""; background:#8b9bc8; width:4px; height:4px; border-radius:1px; }
 .card-open { margin-top: auto; min-height: 37px; display: flex; align-items: center; gap: 7px; color: var(--blue-strong); padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 850; cursor: pointer; }
 .card-open::after { position: absolute; inset: 0; content: ""; border-radius: var(--radius); }
 .enhanced .card-open.js-only { display: flex; }
@@ -238,48 +235,30 @@ body:has(dialog[open]) { overflow: hidden; }
 .case-heading h2:focus { outline: none; }
 .case-tag { color: var(--blue-strong); font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .065em; margin: 0 0 7px; }
 #case-summary { margin: 0; color: var(--muted); font-size: 16px; }
-.case-columns { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0,1fr); gap: 23px; align-items: start; }
-.case-visual { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #f1f5ff; }
-.case-controls { display: flex; flex-wrap: wrap; gap: 7px; background: white; border-bottom: 1px solid var(--line); padding: 9px 10px; }
-.case-controls button, .step-controls button { min-height: 36px; }
-.case-screen figure { margin: 0; padding: 12px; }
-.case-screen img { width: 100%; border-radius: 6px; border: 1px solid #d7dfee; }
-.case-screen figure.phone img { margin-inline: auto; width: auto; max-height: min(490px, 57vh); }
-.case-screen figcaption { margin-top: 8px; color: var(--muted); font-size: 11px; font-weight: 750; }
-.image-scroll { overflow: auto; }
-.is-zoomed .case-columns { grid-template-columns: minmax(0,1fr); }
-.is-zoomed .case-facts { display: none; }
-.is-zoomed .case-screen figure:not(.phone) img { min-width: 760px; }
-.is-zoomed .case-screen figure.phone img { max-height: min(660px, 72vh); }
-.case-facts { margin: 0; }
-.case-facts div + div { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 10px; }
-.case-facts dt { font-weight: 850; font-size: 12px; margin-bottom: 4px; }
-.case-facts dd { margin: 0; font-size: 13px; line-height: 1.46; color: var(--muted); }
-.case-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 26px; border-top: 1px solid var(--line); }
-.case-nav button.secondary { min-height: 39px; }
-.case-nav button:disabled { opacity: .46; cursor: default; }
-.case-dots { display: flex; gap: 3px; }
-.case-dots button { display: grid; width: 25px; height: 29px; place-items: center; border: 0; padding: 0; border-radius: 5px; background: transparent; cursor: pointer; }
-.case-dots button::after { content: ""; height: 7px; width: 7px; border-radius: 8px; background: #a2afd5; }
-.case-dots button[aria-current="true"]::after { width: 14px; background: var(--blue); }
-.case-dots button:hover { background: #edf1fc; }
-
-.case-demo { padding: 12px; }
-.case-demo h3 { font-size: 17px; letter-spacing: -.035em; margin: 0 0 9px; }
-.step-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
-.step-content { border: 1px solid #d8e0f1; background: white; border-radius: 8px; padding: 12px; min-height: 148px; }
-.step-content p { margin: 0 0 9px; color: var(--muted); font-size: 13px; }
-.demo-note { color: var(--muted); font-size: 11px; margin: 10px 0 0; }
-.demo-fields { margin: 0; }
-.demo-fields div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 6px; padding: 6px 0; border-top: 1px solid #edf0f7; font-size: 12px; line-height: 1.35; }
-.demo-fields dt { color: var(--muted); }
-.demo-fields dd { margin: 0; font-weight: 850; }
-.chart { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; }
-.chart button { display: grid; grid-template-rows: 1fr auto; align-items: end; justify-items: center; height: 120px; gap: 5px; padding: 5px; background: #f4f6fd; border: 1px solid #e6ebfa; border-radius: 6px; color: var(--blue-strong); cursor: pointer; font-size: 12px; font-weight: 800; }
-.chart button[aria-pressed="true"] { border-color: #6b85e9; background: #eaf0ff; }
-.chart i { width: min(70%,30px); height: var(--bar); background: #a9bafa; border-radius: 4px 4px 0 0; }
-.chart button[aria-pressed="true"] i { background: var(--blue); }
-.chart-output { display: block; min-height: 1.8em; padding-top: 6px; color: var(--ink); font-size: 13px; font-weight: 850; }
+.case-columns { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.56fr); gap:23px; align-items:start; }
+.case-details { min-width:0; }
+.case-visual { margin:0; min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#f1f5ff; }
+.case-screen { position:relative; padding:10px; }
+.case-screen img { width:100%; border-radius:6px; border:1px solid #d7dfee; }
+.case-visual.phone img { margin-inline:auto; width:auto; max-height:min(480px,54vh); }
+.image-scroll { overflow:auto; touch-action:pan-y pinch-zoom; }
+.enlarge-screen { position:absolute; right:14px; bottom:14px; min-height:40px; padding:5px 10px; border:1px solid #53688f; border-radius:7px; background:#14274a; color:white; font-size:12px; font-weight:850; cursor:zoom-in; }
+.enlarge-screen:hover { background:#2248cd; }
+.enlarge-screen:focus-visible { outline-offset:2px; }
+.is-zoomed .enlarge-screen { cursor:zoom-out; }
+.is-zoomed .case-columns { grid-template-columns:minmax(0,1fr); }
+.is-zoomed .case-details { display:none; }
+.is-zoomed .image-scroll { touch-action:auto; }
+.is-zoomed .case-visual:not(.phone) img { min-width:760px; }
+.is-zoomed .case-visual.phone img { max-height:min(660px,70vh); }
+.gallery-footer { display:flex; align-items:center; justify-content:space-between; gap:9px; min-height:47px; padding:5px 9px 5px 12px; border-top:1px solid #dce4f2; color:#344963; font-size:12px; font-weight:750; }
+.gallery-controls { display:inline-flex; align-items:center; gap:7px; flex:none; }
+.gallery-controls .icon-button { min-width:41px; min-height:41px; font-size:18px; background:white; }
+.gallery-controls .icon-button:disabled { opacity:.42; cursor:default; }
+#gallery-count { min-width:31px; text-align:center; font-variant-numeric:tabular-nums; }
+.case-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 26px; border-top:1px solid var(--line); }
+.case-nav button.secondary { min-height:41px; }
+.case-nav button:disabled { opacity:.46; cursor:default; }
 
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
@@ -331,8 +310,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .case-columns { grid-template-columns: 1fr; gap: 13px; }
   .case-nav { padding: 7px 8px; }
   .case-nav .secondary { min-height: 35px; padding-inline: 8px; }
-  .case-dots { gap: 0; }
-  .case-dots button { width: 20px; }
 }
 @media (max-width: 470px) {
   .grid { grid-template-columns: 1fr; }
@@ -343,53 +320,37 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 350px) {
   .case-nav { gap: 5px; }
-  .case-dots button { width: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
 }
 .card-visual img.phone:nth-child(n + 3) { display: none; }
-.screen-samples { margin-bottom: 9px; }
 
 .workflows { display:grid; gap:48px; margin-top:66px; scroll-margin-top:14px; }
 .workflow-section { min-width:0; scroll-margin-top:18px; }
 .workflow-title { margin:0 0 17px; font-size:clamp(30px,4.1vw,58px); font-weight:850; line-height:1.04; letter-spacing:-.064em; }
 .workflow-box { background:#fff; border:1px solid #dce3f2; border-radius:21px; overflow:hidden; }
-.workflow-stages { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:6px; padding:11px; background:#f0f3fb; border-bottom:1px solid #dfe5f1; }
-.workflow-stages { scroll-margin-top:12px; }
-.workflow-stages button { min-height:43px; padding:8px 9px; color:#435579; border:1px solid transparent; background:transparent; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer; }
-.workflow-stages button[aria-pressed="true"] { color:#163788; background:#fff; border-color:#b9c9f1; }
-.workflow-stages button:hover { border-color:#c3d0ef; }
-.workflow-body { display:grid; grid-template-columns:minmax(200px,.85fr) minmax(0,1.65fr); align-items:center; gap:clamp(18px,3vw,42px); padding:clamp(16px,2.4vw,36px); }
-.workflow-position { color:var(--blue-strong); font-size:11px; font-weight:850; letter-spacing:.075em; text-transform:uppercase; }
-.workflow-copy h3 { margin:0 0 11px; max-width:22ch; font-size:clamp(22px,2.8vw,42px); letter-spacing:-.055em; line-height:1.08; }
-.workflow-copy p { margin:0 0 10px; line-height:1.54; }
-.workflow-copy p:not(.workflow-position) { color:var(--muted); font-size:clamp(14px,1.23vw,17px); }
-.workflow-copy p.workflow-look { margin:14px 0 0; padding:9px 0 9px 10px; border-left:3px solid #91a9ee; font-weight:800; color:#294475; font-size:clamp(12px,1vw,14px); }
-.workflow-shot { position:relative; isolation:isolate; display:grid; aspect-ratio:1370/765; width:100%; min-width:0; border:1px solid #c9d4e9; border-radius:11px; padding:0; overflow:hidden; background:#e9eff8; cursor:zoom-in; text-align:left; }
+.workflow-body { display:grid; grid-template-columns:minmax(240px,.9fr) minmax(0,1.45fr); align-items:center; gap:clamp(20px,4vw,60px); padding:clamp(18px,2.7vw,39px); }
+.workflow-summary { margin:0 0 17px; color:var(--ink); font-size:clamp(16px,1.4vw,20px); font-weight:750; line-height:1.42; }
+.workflow-problem,.case-problem { margin:0 0 14px; color:#435571; font-size:13px; line-height:1.46; }
+.workflow-problem strong,.case-problem strong { display:block; margin-bottom:3px; color:var(--blue-strong); font-size:11px; font-weight:850; letter-spacing:.06em; text-transform:uppercase; }
+.project-steps { display:grid; gap:0; counter-reset:project-step; list-style:none; margin:0; padding:0; }
+.project-steps li { position:relative; counter-increment:project-step; padding:9px 0 9px 37px; border-top:1px solid #e4e9f4; color:#3e506d; font-size:14px; line-height:1.47; }
+.project-steps li::before { content:counter(project-step); position:absolute; left:0; top:9px; width:24px; height:24px; display:grid; place-items:center; background:#eaf0ff; color:var(--blue-strong); border-radius:6px; font-size:11px; font-weight:850; }
+.workflow-shot { position:relative; isolation:isolate; display:grid; aspect-ratio:1370/765; width:100%; min-width:0; border:1px solid #c9d4e9; border-radius:11px; padding:0; overflow:hidden; background:#e9eff8; cursor:pointer; text-align:left; }
 .workflow-shot img { width:100%; height:100%; object-fit:contain; object-position:top; }
-.workflow-zoom { position:absolute; right:9px; bottom:9px; background:#14274a; color:white; border:1px solid #52698c; border-radius:6px; padding:6px 8px; font-size:11px; font-weight:800; box-shadow:0 3px 8px #18315238; }
+.workflow-zoom { position:absolute; right:9px; bottom:9px; min-height:38px; display:flex; align-items:center; gap:6px; background:#14274a; color:white; border:1px solid #52698c; border-radius:7px; padding:6px 10px; font-size:12px; font-weight:850; box-shadow:0 3px 8px #18315238; }
 .workflow-shot:hover .workflow-zoom { background:#2248cd; }
-.workflow-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; padding:10px clamp(16px,2.4vw,36px); border-top:1px solid #e4e9f4; }
-.workflow-open { min-height:43px; padding:5px 0; background:none; border:0; color:var(--blue-strong); font-size:13px; font-weight:850; cursor:pointer; }
-.workflow-open:hover { text-decoration:underline; }
-.workflow-move { display:flex; gap:6px; align-items:center; }
-.workflow-move .secondary { min-height:42px; }
-.workflow-move .secondary:disabled { opacity:.5; cursor:default; }
-.workflow-move .secondary:disabled:hover { background:rgba(255,255,255,.55); border-color:#c8d3ed; }
 
 @media (max-width: 690px) {
   .workflows { margin-top:36px; gap:32px; }
   .workflow-title { margin-bottom:11px; }
   .workflow-box { border-radius:14px; }
-  .workflow-stages { grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:7px; }
-  .workflow-stages button { min-height:42px; padding:6px 4px; font-size:12px; }
   .workflow-body { grid-template-columns:minmax(0,1fr); gap:13px; padding:13px; }
-  .workflow-copy h3 { max-width:none; }
-  .workflow-copy p { margin-bottom:6px; }
-  .workflow-copy p.workflow-look { margin-top:8px; padding-block:4px; }
-  .workflow-bar { padding:7px 12px; }
-  .case-controls button,.step-controls button { min-height:42px; }
+  .workflow-summary { margin-bottom:11px; }
+  .workflow-problem,.case-problem { margin-bottom:8px; }
+  .project-steps li { padding-block:8px; font-size:13px; }
+  .gallery-controls .icon-button { min-width:44px; min-height:44px; }
 }
 @media (max-width: 410px) {
   .enhanced .site-header nav .nav-workflow { display:none; }
@@ -430,20 +391,16 @@ body:has(dialog[open]) { overflow: hidden; }
       <section class="workflow-section">
         <h2 class="workflow-title"></h2>
         <div class="workflow-box">
-          <div class="workflow-stages" role="group" aria-label="Шаги рабочего сценария"></div>
           <div class="workflow-body">
-            <div class="workflow-copy" aria-live="polite"></div>
-            <button type="button" class="workflow-shot" aria-label="Увеличить рабочий экран">
-              <img alt="" loading="lazy">
-              <span class="workflow-zoom" aria-hidden="true">Крупнее&nbsp; ↗</span>
-            </button>
-          </div>
-          <div class="workflow-bar">
-            <button type="button" class="workflow-open">О проекте <span aria-hidden="true">↗</span></button>
-            <div class="workflow-move">
-              <button type="button" class="secondary workflow-prev" aria-label="Предыдущий шаг">←</button>
-              <button type="button" class="secondary workflow-next">Дальше <span aria-hidden="true">→</span></button>
+            <div class="workflow-copy">
+              <p class="workflow-summary"></p>
+              <p class="workflow-problem"><strong>Задача</strong> <span></span></p>
+              <ol class="project-steps" role="list"></ol>
             </div>
+            <button type="button" class="workflow-shot">
+              <img alt="" loading="lazy">
+              <span class="workflow-zoom">Смотреть экраны <span aria-hidden="true">↗</span></span>
+            </button>
           </div>
         </div>
       </section>
@@ -465,7 +422,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <p class="card-tag">Документооборот</p>
           <h3 id="title-letters">Регистрация входящих писем</h3>
           <p>Готовит карточку входящего письма для регистрации в 1С:Документообороте.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Письмо с вложениями</li><li>Карточка</li><li>Передача в 1С</li></ul>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Регистрация входящих писем»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -476,7 +432,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <p class="card-tag">Рекламации</p>
           <h3 id="title-m7">Работа с актами М‑7</h3>
           <p>Собирает акт из почтовых вложений, готовит письмо поставщику и выгружает реестр.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Реестр и сверка</li><li>Письма поставщикам</li><li>Архив и отчёты</li></ul>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Работа с актами М‑7»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -487,7 +442,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <p class="card-tag">Локальная программа</p>
           <h3 id="title-specs">Спецификации из таблиц</h3>
           <p>Собирает спецификации и допсоглашения из табличной выгрузки.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Табличная выгрузка</li><li>Блоки поставщиков</li><li>Excel и PDF</li></ul>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Спецификации из таблиц»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -497,8 +451,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="card-copy">
           <p class="card-tag">Локальная программа</p>
           <h3 id="title-mirror">Зеркальные спецификации из PDF</h3>
-          <p>Переносит позиции из PDF поставщика в рабочую спецификацию и расчётную карту.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Входящий PDF</li><li>Зеркальный Excel</li><li>Расчётная карта</li></ul>
+          <p>Переносит позиции из PDF поставщика в спецификацию и расчётную карту.</p>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Зеркальные спецификации из PDF»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -509,7 +462,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <p class="card-tag">Закупки</p>
           <h3 id="title-prices">История закупочных цен</h3>
           <p>Находит прошлые закупки и сравнивает цену нового предложения с историей.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Поиск закупок</li><li>Сравнение цен</li></ul>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «История закупочных цен»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -520,7 +472,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <p class="card-tag">Выездная работа</p>
           <h3 id="title-photos">Фотоотчёты с объектов</h3>
           <p>Привязывает фотографии к заданию и собирает отчёт в Word.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Выезды и фото</li><li>Отчёт Word</li></ul>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Фотоотчёты с объектов»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -531,7 +482,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <p class="card-tag">Личный проект</p>
           <h3 id="title-vpn">Семейный VPN</h3>
           <p>Показывает устройства, выданные доступы и состояние сервиса.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Устройства</li><li>Доступы</li><li>Диагностика</li></ul>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Семейный VPN»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
@@ -541,13 +491,12 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="card-copy">
           <p class="card-tag">Контрагенты</p>
           <h3 id="title-counterparty">Проверка контрагентов</h3>
-          <p>Собирает досье компании по ИНН и показывает, на чём основан вывод.</p>
-          <ul class="card-highlights" aria-label="Основные возможности"><li>Данные из источников</li><li>Досье и PDF</li><li>Мониторинг</li></ul>
+          <p>Собирает досье по ИНН и показывает, на чём основан вывод.</p>
           <button type="button" class="card-open js-only" aria-label="Открыть проект «Проверка контрагентов»">Смотреть проект <span aria-hidden="true">↗</span></button>
         </div>
       </article>
     </div>
-      <noscript><p>Для интерактивных примеров и режима презентации включите JavaScript.</p></noscript>
+      <noscript><p>Включите JavaScript, чтобы открывать экраны и режим презентации.</p></noscript>
     </section>
     <section class="about frame" id="about" aria-labelledby="about-title">
       <div><p class="eyebrow"><span class="marker"></span>Краткое резюме</p><h2 id="about-title">Александр<br>Федосеев</h2></div>
@@ -571,55 +520,70 @@ body:has(dialog[open]) { overflow: hidden; }
           <p id="case-summary"></p>
         </div>
         <div class="case-columns">
-          <div class="case-visual">
-            <div class="case-controls" id="case-controls" role="group" aria-label="Материалы проекта">
-              <button type="button" data-view="screen" aria-pressed="true">Интерфейс</button>
-              <button type="button" data-view="demo" aria-pressed="false">Как работает <span aria-hidden="true">↗</span></button>
-              <button type="button" id="enlarge-screen" aria-pressed="false">Крупнее <span aria-hidden="true">⤢</span></button>
-            </div>
-            <div class="case-screen" id="case-screen"></div>
-            <div class="case-demo" id="case-demo" hidden></div>
+          <div class="case-details">
+            <p class="case-problem"><strong>Задача</strong> <span id="case-problem"></span></p>
+            <ol class="project-steps" id="case-steps" role="list"></ol>
           </div>
-          <dl class="case-facts" id="case-facts"></dl>
+          <figure class="case-visual" id="case-gallery">
+            <div class="case-screen" id="case-screen">
+              <div class="image-scroll" id="screen-viewport" role="region" aria-label="Изображение интерфейса">
+                <img id="screen-image" alt="">
+              </div>
+              <button type="button" class="enlarge-screen" id="enlarge-screen" aria-pressed="false">Увеличить</button>
+            </div>
+            <figcaption class="gallery-footer">
+              <span id="gallery-caption" aria-live="polite"></span>
+              <span class="gallery-controls" id="gallery-controls" role="group" aria-label="Экраны проекта">
+                <button type="button" class="icon-button" id="prev-screen" aria-label="Предыдущий экран">←</button>
+                <span id="gallery-count" aria-hidden="true"></span>
+                <button type="button" class="icon-button" id="next-screen" aria-label="Следующий экран">→</button>
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </div>
       <footer class="case-nav" id="case-nav" hidden>
-        <button type="button" class="secondary" id="prev-slide">← <span>Назад</span></button>
-        <div class="case-dots" id="case-dots" aria-label="Перейти к проекту" role="group"></div>
-        <button type="button" class="secondary" id="next-slide"><span>Дальше</span> →</button>
+        <button type="button" class="secondary" id="prev-slide">← <span>Предыдущий проект</span></button>
+        <button type="button" class="secondary" id="next-slide"><span>Следующий проект</span> →</button>
       </footer>
     </div>
   </dialog>
-  <script type="application/json" id="project-data">[{"id": "letters", "category": "docs", "tag": "Документооборот", "title": "Регистрация входящих писем", "summary": "Готовит карточку входящего письма для регистрации в 1С:Документообороте.", "method": "Принимает письмо с комплектом вложений разных форматов, выбирает основной документ и заполняет реквизиты. Сотрудник сверяет их с оригиналом и передаёт карточку роботу, который переносит поля в систему документооборота.", "demo": "От письма до регистрации", "steps": [["Получить письмо", "В очередь поступает письмо с вложениями.", [["Письмо", "Согласование графика поставки"], ["Вложения", "Письмо-014.pdf и График.xlsx"]]], ["Разобрать документы", "Система выбирает письмо с реквизитами, а таблицу оставляет приложением.", [["Основной файл", "Письмо-014.pdf"], ["В карточке", "Тема, отправитель, номер и дата"]]], ["Передать роботу", "После сверки робот заполняет карточку в системе документооборота.", [["Пример", "№ 14/П от 12.03.2026"], ["Результат", "Поля перенесены в 1С"]]]], "walkthrough": [{"screen": "Очередь писем", "label": "Найти письмо", "title": "Из почты в рабочую очередь", "text": "Письмо с вложениями появляется в очереди. Регистратор видит, по каким письмам разбор уже готов и какие карточки ещё ждут проверки.", "look": "Фильтры над таблицей и статус строки «В работе»."}, {"screen": "Карточка письма", "label": "Проверить поля", "title": "Исходник и реквизиты рядом", "text": "Слева письмо и список вложений, справа предложенные реквизиты. Сотрудник сверяет тему, отправителя, номер и дату с оригиналом и исправляет расхождения.", "look": "Номер 14/П в тексте письма и в поле «Исх. №»."}, {"screen": "Реквизиты для 1С", "label": "Передать реквизиты", "title": "Готовая карточка для регистрации", "text": "После сверки поля передаются роботу, который заполняет карточку в 1С:Документообороте. Реквизиты также можно скопировать из штатной «Шпаргалки для 1С».", "look": "Список реквизитов и кнопки копирования рядом с ними."}]}, {"id": "m7", "category": "docs", "tag": "Рекламации", "title": "Работа с актами М‑7", "summary": "Собирает акт из почтовых вложений, готовит письмо поставщику и выгружает реестр.", "method": "Акт приходит на почту. Платформа связывает PDF, Excel и сведения о поставке. Сотрудник проверяет карточку, выбирает акты для письма поставщику и выгружает реестр в Excel.", "demo": "От акта из почты до реестра", "steps": [["Почта", "Платформа забирает акт и вложения из письма.", [["Комплект", "Акт-24.pdf и Акт-24.xlsx"]]], ["Карточка", "Из файлов и данных поставки собирается карточка. Номер и дата помогают сверить комплект.", [["Акт", "№ 24 от 12.03.2026"], ["В карточке", "Товары, поставка и несоответствие"]]], ["Письмо и реестр", "Сотрудник формирует проект письма по нужным актам и выгружает реестр.", [["Письмо", "Word и приложения"], ["Реестр", "Excel"]]]], "walkthrough": [{"screen": "Реестр актов", "label": "Открыть акт", "title": "Комплект поступает в реестр", "text": "Сотрудник загружает письмо, PDF и Excel или открывает акт из почтовой очереди. В реестре можно найти его по номеру, ЛРВ, спецификации, поставщику или статусу.", "look": "Кнопка загрузки, фильтры и строка акта № 24."}, {"screen": "Карточка акта", "label": "Проверить карточку", "title": "Понятно, откуда взялось каждое поле", "text": "Из Excel и данных о поставке собирается карточка с товарами, договором и замечаниями. В колонке «Источник» видно, откуда взялось каждое поле.", "look": "Верхняя панель действий и таблица «Поле реестра / Значение / Источник»."}, {"screen": "Сверка PDF и Excel", "label": "Сверить файлы", "title": "Номер и дата подтверждают пару", "text": "Модуль сравнивает номер и дату из скана и таблицы. В примере оба значения совпали. При расхождении сотрудник видит две версии и возвращается к оригиналу.", "look": "Таблица сверки с колонками «Прочитано в PDF» и «Прочитано в Excel»."}, {"screen": "Письма поставщикам", "label": "Собрать письмо", "title": "Из проверенных актов в комплект для поставщика", "text": "Когда акту присвоен статус «Готово к формированию письма», он появляется в дереве поставщиков. Сотрудник отмечает нужные акты, формирует проект Word с приложениями и после отправки может вернуться к переписке в архиве.", "look": "Группировка по поставщику, стройке и объекту. Отмечен акт № 24."}]}, {"id": "specs", "category": "docs", "tag": "Локальная программа", "title": "Спецификации из таблиц", "summary": "Собирает спецификации и допсоглашения из табличной выгрузки.", "method": "Пользователь выбирает исходную таблицу, шаблон и нужные условия. Программа группирует позиции, подставляет общий текст и условия поставщиков, затем сохраняет документ.", "demo": "Из таблицы в готовую спецификацию", "steps": [["Загрузить", "Выбираем таблицу с закупочными позициями.", [["На входе", "Позиции.xlsx"]]], ["Настроить", "Задаём шаблон и условия по поставщикам.", [["Пример", "Сроки поставки и порядок оплаты"]]], ["Сформировать", "Программа собирает документ по выбранному шаблону.", [["На выходе", "Спецификация в Excel или PDF"]]]], "walkthrough": null}, {"id": "mirror", "category": "docs", "tag": "Локальная программа", "title": "Зеркальные спецификации из PDF", "summary": "Переносит позиции из PDF поставщика в рабочую спецификацию и расчётную карту.", "method": "Пользователь загружает PDF и таблицу соответствий. Программа читает позиции, сопоставляет строки и заполняет шаблоны для Excel.", "demo": "Из PDF в рабочие документы", "steps": [["Разобрать PDF", "Программа читает входящую спецификацию.", [["Входной файл", "Входящая-СП-017.pdf"]]], ["Сопоставить строки", "Позиции связываются с рабочими строками по таблице соответствий.", [["Пример позиции", "Фланец 100 мм"]]], ["Сохранить", "Можно выгрузить только спецификацию или комплект с расчётной картой.", [["Выход", "Один или два файла Excel"]]]], "walkthrough": null}, {"id": "prices", "category": "data", "tag": "Закупки", "title": "История закупочных цен", "summary": "Находит прошлые закупки и сравнивает цену нового предложения с историей.", "method": "Можно искать по названию и поставщику, подбирать похожие позиции или задать вопрос помощнику. По найденным предложениям видны даты, цены и закупки, на которых основано сравнение.", "demo": "Как проверить новую цену", "steps": [["Поиск", "Ищем позицию по названию, по похожим формулировкам или через помощника.", [["Позиция", "Фланец DN 100"], ["Фильтр", "Выбранный поставщик"]]], ["Динамика", "Выбери месяц, чтобы посмотреть демонстрационную цену за единицу.", [["Янв", "1420"], ["Мар", "1490"], ["Июн", "1460"], ["Окт", "1520"]]], ["Сравнение", "Открываем прошлые закупки, на которых основана оценка предложения.", [["Июнь", "1 460 ₽ за шт."], ["Октябрь", "1 520 ₽ за шт."], ["Разница", "+60 ₽ за шт."]]]], "walkthrough": null}, {"id": "photos", "category": "field", "tag": "Выездная работа", "title": "Фотоотчёты с объектов", "summary": "Привязывает фотографии к заданию и собирает отчёт в Word.", "method": "Сотрудник открывает выезд из загруженного плана, выбирает объект и добавляет фото с камеры или из галереи. Программа собирает документ с заданием и подписями к снимкам.", "demo": "От выезда к отчёту", "steps": [["План", "Выбираем объект и задание из плана выездов.", [["Задание", "Осмотр металлоконструкций"]]], ["Фотографии", "Добавляем снимки и подписи к объекту.", [["Снимки", "Общий вид и узел крепления"]]], ["Отчёт", "Формируем документ для передачи коллегам.", [["Выход", "Фотоотчёт.docx"]]]], "walkthrough": null}, {"id": "vpn", "category": "infra", "tag": "Личный проект", "title": "Семейный VPN", "summary": "Показывает устройства, выданные доступы и состояние сервиса.", "method": "Владелец управляет доступом для каждого устройства из панели и видит базовую диагностику подключения.", "demo": "Что видно в панели", "steps": [["Устройства", "Открываем список доступов по устройствам.", [["Ноутбук", "Доступ активен"], ["Старый телефон", "Доступ отключён"]]], ["Состояние", "Проверяем, работает ли сервис.", [["Сервис", "Работает"], ["Устройства", "Два активных доступа"]]]], "walkthrough": null}, {"id": "counterparty", "category": "data", "tag": "Контрагенты", "title": "Проверка контрагентов", "summary": "Собирает досье компании по ИНН и показывает, на чём основан вывод.", "method": "Сервис получает регистрационные данные, отчётность, судебные сведения и документы пользователя. Он собирает досье с выводом, ссылками и пробелами в данных. Отчёт можно сохранить в PDF, компанию добавить на повторную проверку.", "demo": "От ИНН до отчёта", "steps": [["Запрос", "Вводим ИНН компании и при необходимости прикладываем документы.", [["Компания", "Условный поставщик"]]], ["Сбор", "Сведения сводятся из нескольких источников. В досье видно, что удалось подтвердить.", [["Источники", "Реестры, отчётность, суды и документы"]]], ["Отчёт", "Открываем вывод, его основания и список непроверенных сведений.", [["Результат", "Досье и PDF"]]], ["Мониторинг", "Сохраняем компанию для повторной проверки.", [["Дальше", "Расписание и личные уведомления"]]]], "walkthrough": null}]</script>
+  <script type="application/json" id="project-data">[{"id": "letters", "category": "docs", "tag": "Документооборот", "featured": true, "title": "Регистрация входящих писем", "summary": "Готовит карточку входящего письма для регистрации в 1С:Документообороте.", "problem": "Ручной перенос реквизитов из почты и вложений в 1С.", "steps": ["Принимает письмо и открывает вложения разных форматов.", "Выбирает основной документ и заполняет тему, отправителя, номер и дату.", "Сотрудник сверяет поля, затем робот переносит их в 1С."]}, {"id": "m7", "category": "docs", "tag": "Рекламации", "featured": true, "title": "Работа с актами М‑7", "summary": "Собирает акт из почтовых вложений, готовит письмо поставщику и выгружает реестр.", "problem": "Ручная сверка нескольких файлов по приёмке и повторный ввод данных в письмо и реестр.", "steps": ["Забирает из почты акт с вложениями PDF и Excel.", "Собирает карточку и показывает сотруднику, какие данные нужно сверить.", "По выбранным актам формирует письмо в Word и выгружает реестр в Excel."]}, {"id": "specs", "category": "docs", "tag": "Локальная программа", "title": "Спецификации из таблиц", "summary": "Собирает спецификации и допсоглашения из табличной выгрузки.", "problem": "Утомительная сборка похожих документов с разными условиями поставщиков.", "steps": ["Пользователь выбирает таблицу с позициями и шаблон.", "Программа группирует позиции и подставляет условия поставщиков.", "Готовый документ можно сохранить в Excel или PDF."]}, {"id": "mirror", "category": "docs", "tag": "Локальная программа", "title": "Зеркальные спецификации из PDF", "summary": "Переносит позиции из PDF поставщика в спецификацию и расчётную карту.", "problem": "Повторный ввод одних и тех же позиций из PDF в рабочие документы.", "steps": ["Программа читает позиции из PDF.", "Связывает их с рабочими строками по таблице соответствий.", "Сохраняет спецификацию отдельно или вместе с расчётной картой в Excel."]}, {"id": "prices", "category": "data", "tag": "Закупки", "title": "История закупочных цен", "summary": "Находит прошлые закупки и сравнивает цену нового предложения с историей.", "problem": "Поиск сопоставимых цен среди старых закупок и предложений.", "steps": ["Позицию можно искать по названию, похожим формулировкам или через помощника.", "По найденным закупкам видны даты, поставщики и цены.", "Новое предложение можно сравнить с предыдущими и открыть исходные закупки."]}, {"id": "photos", "category": "field", "tag": "Выездная работа", "title": "Фотоотчёты с объектов", "summary": "Привязывает фотографии к заданию и собирает отчёт в Word.", "problem": "Разбор фотографий после выезда и ручная сборка отчёта по объекту.", "steps": ["Сотрудник выбирает выезд и объект из плана.", "Добавляет фотографии с камеры или из галереи и подписывает их.", "Программа собирает отчёт с заданием и фотографиями."]}, {"id": "vpn", "category": "infra", "tag": "Личный проект", "title": "Семейный VPN", "summary": "Показывает устройства, выданные доступы и состояние сервиса.", "problem": "Управление подключениями семьи из одной панели.", "steps": ["Владелец видит список устройств и их подключения.", "Может выдать или отключить доступ для нужного устройства.", "При проблеме с подключением проверяет состояние сервиса."]}, {"id": "counterparty", "category": "data", "tag": "Контрагенты", "title": "Проверка контрагентов", "summary": "Собирает досье по ИНН и показывает, на чём основан вывод.", "problem": "Ручной поиск сведений о компании по нескольким источникам.", "steps": ["По ИНН находит регистрационные сведения, отчётность и судебные данные.", "Сводит сведения и приложенные документы в отчёт, указывает источники и пробелы.", "Отчёт можно сохранить в PDF, а компанию поставить на повторную проверку."]}]</script>
   <script>"use strict";
 
 const byId = (id) => document.getElementById(id);
 const projects = JSON.parse(byId("project-data").textContent);
 const dialog = byId("case-dialog");
 const caseBody = byId("case-body");
-const screen = byId("case-screen");
-const demo = byId("case-demo");
-const filters = [...document.querySelectorAll(".filters button")];
-const viewButtons = [...byId("case-controls").querySelectorAll("[data-view]")];
+const gallery = byId("case-gallery");
+const viewport = byId("screen-viewport");
+const screen = byId("screen-image");
 const enlarge = byId("enlarge-screen");
-const previous = byId("prev-slide");
-const next = byId("next-slide");
+const previousScreen = byId("prev-screen");
+const nextScreen = byId("next-screen");
+const previousSlide = byId("prev-slide");
+const nextSlide = byId("next-slide");
+const filters = [...document.querySelectorAll(".filters button")];
 const cases = [...document.querySelectorAll(".project")];
-let current = 0;
+
+let currentProject = 0;
+let currentImage = 0;
+let screens = [];
 let slides = false;
 let opener;
+let touchStart;
 
-function make(tag, label, className) {
-  const element = document.createElement(tag);
-  if (label) element.textContent = label;
-  if (className) element.className = className;
-  return element;
+function projectImages(project) {
+  return [...byId(project.id).querySelectorAll(".card-visual img")];
 }
 
-function control(label) {
-  const button = make("button", label);
-  button.type = "button";
-  return button;
+function fillSteps(list, steps) {
+  const items = steps.map((step) => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    return item;
+  });
+  list.replaceChildren(...items);
 }
 
 function selectFilter(selected) {
@@ -633,255 +597,139 @@ function selectFilter(selected) {
   byId("filter-status").textContent = "Показано проектов " + visible + " из " + projects.length;
 }
 
-function showView(view) {
-  viewButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
-  screen.hidden = view !== "screen";
-  demo.hidden = view !== "demo";
-  enlarge.hidden = view !== "screen";
-  zoomScreen(false);
+function refreshZoom() {
+  const zoomed = dialog.classList.contains("is-zoomed");
+  enlarge.setAttribute("aria-pressed", String(zoomed));
+  enlarge.textContent = zoomed ? "Уменьшить" : "Увеличить";
+  if (zoomed && !gallery.classList.contains("phone")) viewport.tabIndex = 0;
+  else viewport.removeAttribute("tabindex");
 }
 
 function zoomScreen(active) {
   dialog.classList.toggle("is-zoomed", active);
-  enlarge.setAttribute("aria-pressed", String(active));
-  resizeScreenViewport();
+  if (!active) viewport.scrollLeft = 0;
+  refreshZoom();
 }
 
-function resizeScreenViewport() {
-  const viewport = screen.querySelector(".image-scroll");
-  if (!viewport) return;
-  const scrollable = dialog.classList.contains("is-zoomed") && !viewport.parentElement.classList.contains("phone");
-  if (scrollable) viewport.tabIndex = 0;
-  else viewport.removeAttribute("tabindex");
+function showImage(index) {
+  currentImage = index;
+  const image = screens[index];
+  screen.src = image.src;
+  screen.alt = image.dataset.alt;
+  gallery.classList.toggle("phone", image.classList.contains("phone"));
+  byId("gallery-caption").textContent = image.dataset.caption + " · демонстрационные данные";
+  byId("gallery-count").textContent = (index + 1) + " / " + screens.length;
+  byId("gallery-controls").hidden = screens.length === 1;
+  previousScreen.disabled = index === 0;
+  nextScreen.disabled = index === screens.length - 1;
+  viewport.scrollLeft = 0;
+  refreshZoom();
 }
 
-function showScreen(project, captionName) {
-  const card = byId(project.id);
-  const items = [...card.querySelectorAll(".card-visual img")];
-  const figure = make("figure");
-  const caption = make("figcaption");
-  screen.replaceChildren();
-  const lead = make("img");
-  const viewport = make("div", "", "image-scroll");
-  viewport.setAttribute("role", "region");
-  viewport.setAttribute("aria-label", "Изображение интерфейса");
-  viewport.append(lead);
-  function choose(index) {
-    lead.src = items[index].src;
-    lead.alt = items[index].dataset.alt;
-    figure.classList.toggle("phone", items[index].classList.contains("phone"));
-    caption.textContent = items[index].dataset.caption + " · демонстрационные данные";
-    galleryButtons.forEach((button, position) => button.setAttribute("aria-pressed", String(index === position)));
-    viewport.scrollLeft = 0;
-  }
-  const galleryButtons = items.map((item, index) => {
-    const button = control(item.dataset.caption);
-    button.addEventListener("click", () => choose(index));
-    return button;
-  });
-  if (items.length > 1) {
-    const gallery = make("div", "", "step-controls screen-samples");
-    gallery.setAttribute("role", "group");
-    gallery.setAttribute("aria-label", "Экраны приложения");
-    gallery.append(...galleryButtons);
-    figure.append(gallery);
-  }
-  choose(Math.max(0, items.findIndex((item) => item.dataset.caption === captionName)));
-  figure.append(viewport, caption);
-  screen.append(figure);
+function moveImage(delta) {
+  const index = currentImage + delta;
+  if (index >= 0 && index < screens.length) showImage(index);
 }
 
-function showChart(rows, panel) {
-  const chart = make("div", "", "chart");
-  chart.setAttribute("role", "group");
-  chart.setAttribute("aria-label", "Цена по месяцам");
-  const output = make("output", "", "chart-output");
-  output.setAttribute("aria-live", "polite");
-  const max = Math.max(...rows.map((entry) => Number(entry[1])));
-  const buttons = rows.map(([month, price], index) => {
-    const button = control();
-    const bar = make("i");
-    bar.setAttribute("aria-hidden", "true");
-    bar.style.setProperty("--bar", (Number(price) / max * 95) + "%");
-    button.append(bar, make("span", month));
-    button.setAttribute("aria-label", month + " " + Number(price).toLocaleString("ru-RU") + " рублей за штуку");
-    button.addEventListener("click", () => selectMonth(index));
-    return button;
-  });
-  function selectMonth(selected) {
-    const [month, price] = rows[selected];
-    buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(selected === index)));
-    output.textContent = month + " · " + Number(price).toLocaleString("ru-RU") + " ₽ за штуку";
-  }
-  chart.append(...buttons);
-  panel.append(chart, output);
-  selectMonth(rows.length - 1);
-}
-
-function showDemo(project) {
-  const title = make("h3", project.demo);
-  const controls = make("div", "", "step-controls");
-  controls.setAttribute("role", "group");
-  controls.setAttribute("aria-label", "Шаги примера");
-  const panel = make("div", "", "step-content");
-  panel.setAttribute("aria-live", "polite");
-  const steps = project.steps.map(([name], index) => {
-    const button = control(name);
-    button.addEventListener("click", () => selectStep(index));
-    return button;
-  });
-  function selectStep(selected) {
-    const [, description, rows] = project.steps[selected];
-    steps.forEach((button, index) => button.setAttribute("aria-pressed", String(selected === index)));
-    panel.replaceChildren(make("p", description));
-    if (project.id === "prices" && selected === 1) {
-      showChart(rows, panel);
-      return;
-    }
-    const fields = make("dl", "", "demo-fields");
-    rows.forEach(([label, value]) => {
-      const row = make("div");
-      row.append(make("dt", label), make("dd", value));
-      fields.append(row);
-    });
-    panel.append(fields);
-  }
-  controls.append(...steps);
-  demo.replaceChildren(title, controls, panel, make("p", "Условные данные для демонстрации сценария.", "demo-note"));
-  selectStep(0);
-}
-
-const dots = projects.map((project, index) => {
-  const dot = control();
-  dot.setAttribute("aria-label", project.title);
-  dot.addEventListener("click", () => renderCase(index));
-  return dot;
-});
-byId("case-dots").append(...dots);
-
-function renderCase(index, {view = "screen", caption, zoom = false} = {}) {
-  current = index;
+function renderCase(index) {
+  currentProject = index;
   const project = projects[index];
-  byId("case-mode").textContent = slides ? "Режим презентации · " + (index + 1) + " из " + projects.length : "Портфолио продуктов";
+  byId("case-mode").textContent = slides ? "Проект " + (index + 1) + " из " + projects.length : "Портфолио продуктов";
   byId("case-tag").textContent = project.tag;
   byId("case-title").textContent = project.title;
   byId("case-summary").textContent = project.summary;
+  byId("case-problem").textContent = project.problem;
+  fillSteps(byId("case-steps"), project.steps);
 
-  const fact = make("div");
-  fact.append(make("dt", "Как устроена работа"), make("dd", project.method));
-  byId("case-facts").replaceChildren(fact);
-  showScreen(project, caption);
-  showDemo(project);
-  showView(view);
-  if (zoom) zoomScreen(true);
+  zoomScreen(false);
+  screens = projectImages(project);
+  showImage(0);
   byId("case-nav").hidden = !slides;
-  dots.forEach((dot, position) => {
-    if (index === position) dot.setAttribute("aria-current", "true");
-    else dot.removeAttribute("aria-current");
-  });
-  previous.disabled = index === 0;
-  next.disabled = index === projects.length - 1;
+  previousSlide.disabled = index === 0;
+  nextSlide.disabled = index === projects.length - 1;
   caseBody.scrollTop = 0;
   if (dialog.open) byId("case-title").focus({preventScroll: true});
 }
 
-function openCase(index, presenting, trigger, options) {
+function openCase(index, presenting, trigger) {
   opener = trigger;
   slides = presenting;
-  renderCase(index, options);
+  renderCase(index);
   dialog.showModal();
 }
 
 function moveSlide(delta) {
-  const index = current + delta;
+  const index = currentProject + delta;
   if (index >= 0 && index < projects.length) renderCase(index);
 }
 
 cases.forEach((card, index) => card.querySelector(".card-open").addEventListener("click", (event) => openCase(index, false, event.currentTarget)));
 filters.forEach((button) => button.addEventListener("click", () => selectFilter(button)));
-viewButtons.forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
 enlarge.addEventListener("click", () => zoomScreen(!dialog.classList.contains("is-zoomed")));
+previousScreen.addEventListener("click", () => moveImage(-1));
+nextScreen.addEventListener("click", () => moveImage(1));
+previousSlide.addEventListener("click", () => moveSlide(-1));
+nextSlide.addEventListener("click", () => moveSlide(1));
 byId("start-slides").addEventListener("click", (event) => openCase(0, true, event.currentTarget));
 byId("close-case").addEventListener("click", () => dialog.close());
-previous.addEventListener("click", () => moveSlide(-1));
-next.addEventListener("click", () => moveSlide(1));
 dialog.addEventListener("close", () => opener?.focus({preventScroll: true}));
+
 dialog.addEventListener("keydown", (event) => {
-  if (!slides || event.altKey || event.ctrlKey || event.metaKey || event.target.closest(".case-visual")) return;
-  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-    event.preventDefault();
-    moveSlide(event.key === "ArrowRight" ? 1 : -1);
+  if (event.altKey || event.ctrlKey || event.metaKey || (event.key !== "ArrowRight" && event.key !== "ArrowLeft")) return;
+  const delta = event.key === "ArrowRight" ? 1 : -1;
+  if (gallery.contains(event.target)) {
+    if (event.target === viewport && dialog.classList.contains("is-zoomed")) return;
+    moveImage(delta);
+  } else if (slides) {
+    moveSlide(delta);
+  } else {
+    return;
+  }
+  event.preventDefault();
+});
+
+viewport.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch" && !dialog.classList.contains("is-zoomed")) {
+    touchStart = {x: event.clientX, y: event.clientY};
   }
 });
+viewport.addEventListener("pointercancel", () => { touchStart = undefined; });
+viewport.addEventListener("pointerup", (event) => {
+  if (!touchStart) return;
+  const dx = event.clientX - touchStart.x;
+  const dy = event.clientY - touchStart.y;
+  touchStart = undefined;
+  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.4) moveImage(dx < 0 ? 1 : -1);
+});
+
 function buildWorkflow(project) {
   const section = byId("workflow-template").content.firstElementChild.cloneNode(true);
   const title = section.querySelector(".workflow-title");
+  const shot = section.querySelector(".workflow-shot");
+  const figure = shot.querySelector("img");
+  const image = projectImages(project)[0];
+
   section.id = "workflow-" + project.id;
   title.id = section.id + "-title";
   title.textContent = project.title;
   section.setAttribute("aria-labelledby", title.id);
-
-  const stageMenu = section.querySelector(".workflow-stages");
-  const shot = section.querySelector(".workflow-shot");
-  const figure = shot.querySelector("img");
-  const copy = section.querySelector(".workflow-copy");
-  const previousStep = section.querySelector(".workflow-prev");
-  const nextStep = section.querySelector(".workflow-next");
-  const stages = project.walkthrough;
-  const projectIndex = projects.indexOf(project);
-  const images = [...byId(project.id).querySelectorAll(".card-visual img")];
-  let stageIndex = 0;
-
-  function showStage(index) {
-    const stage = stages[index];
-    stageIndex = index;
-    stageButtons.forEach((button, position) => button.setAttribute("aria-pressed", String(position === index)));
-    const image = images.find((item) => item.dataset.caption === stage.screen);
-    figure.src = image.src;
-    figure.alt = image.dataset.alt;
-    shot.setAttribute("aria-label", "Увеличить экран «" + stage.screen + "»");
-    copy.replaceChildren(
-      make("p", "Шаг " + (index + 1) + " из " + stages.length, "workflow-position"),
-      make("h3", stage.title),
-      make("p", stage.text),
-      make("p", stage.look, "workflow-look"),
-    );
-    previousStep.disabled = index === 0;
-    nextStep.disabled = index === stages.length - 1;
-  }
-
-  function moveStage(delta) {
-    showStage(stageIndex + delta);
-    if (matchMedia("(max-width: 690px)").matches) stageMenu.scrollIntoView({block: "start"});
-  }
-
-  const stageButtons = stages.map((stage, index) => {
-    const button = control(stage.label);
-    button.addEventListener("click", () => showStage(index));
-    return button;
-  });
-  stageMenu.append(...stageButtons);
-  previousStep.addEventListener("click", () => moveStage(-1));
-  nextStep.addEventListener("click", () => moveStage(1));
-  shot.addEventListener("click", () => {
-    openCase(projectIndex, false, shot, {caption: stages[stageIndex].screen, zoom: true});
-  });
-  section.querySelector(".workflow-open").addEventListener("click", (event) => {
-    openCase(projectIndex, false, event.currentTarget);
-  });
-  showStage(0);
+  section.querySelector(".workflow-summary").textContent = project.summary;
+  section.querySelector(".workflow-problem span").textContent = project.problem;
+  fillSteps(section.querySelector(".project-steps"), project.steps);
+  figure.src = image.src;
+  figure.alt = image.dataset.alt;
+  shot.setAttribute("aria-label", "Смотреть экраны проекта «" + project.title + "»");
+  shot.addEventListener("click", () => openCase(projects.indexOf(project), false, shot));
   return section;
 }
 
-const workflows = projects.filter((project) => project.walkthrough);
-if (workflows.length) {
-  const container = byId("workflows");
-  container.append(...workflows.map(buildWorkflow));
-  container.hidden = false;
-  const jump = byId("hero-jump");
-  jump.href = "#workflows";
-  jump.firstChild.textContent = "Смотреть в работе ";
-}
+const featured = projects.filter((project) => project.featured);
+const container = byId("workflows");
+container.append(...featured.map(buildWorkflow));
+container.hidden = false;
+const jump = byId("hero-jump");
+jump.href = "#workflows";
+jump.firstChild.textContent = "Смотреть в работе ";
 document.documentElement.classList.add("enhanced");
 </script>
   <!-- Лицензия шрифта Manrope
